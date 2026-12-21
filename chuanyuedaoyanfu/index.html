@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>穿越到湮婦世界NPC_湮婦世界NPC身份设定_湮婦世界NPC攻略</title>
+<meta name="description" content="穿越到湮婦世界NPC的完整设定站：解析NPC身份规则、任务链、好感度与对话机制，收录角色档案、玩家攻略与常见问题，帮助穿越者快速融入湮婦世界NPC世界。">
+<meta name="keywords" content="穿越到湮婦世界NPC,湮婦世界NPC,湮婦世界NPC身份,湮婦世界NPC攻略">
+<meta name="theme-color" content="#241d3d">
+<link rel="canonical" href="https://shijie-npc.example/">
+<style>
+:root{
+  --ink:#241d3d;
+  --ink-2:#3a3160;
+  --paper:#f4f2fb;
+  --paper-2:#ffffff;
+  --accent:#c2557a;
+  --accent-2:#7a5cc4;
+  --line:#d9d4ea;
+  --muted:#5f5878;
+  --gold:#c9a24a;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(36,29,61,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:clamp(.95rem,.9rem + .25vw,1.05rem);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent-2);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1180px,94vw);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,242,251,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.05rem;color:var(--ink);letter-spacing:.02em}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:2.2rem;height:2.2rem;flex:none;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#f6c9dc,#c2557a 55%,#3a3160);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 4px 12px rgba(122,92,196,.35);
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:var(--paper-2);
+  border-radius:12px;padding:.45rem .7rem;color:var(--ink);font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:hover{border-color:var(--accent-2)}
+.nav{display:flex;align-items:center;gap:.15rem;flex-wrap:wrap}
+.nav a{
+  color:var(--ink-2);padding:.45rem .7rem;border-radius:10px;font-size:.94rem;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:rgba(122,92,196,.12);color:var(--ink);text-decoration:none;outline:none}
+.nav a.active{background:var(--ink);color:#fff}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,4vw,3rem);
+  background:
+    radial-gradient(60% 80% at 85% 10%,rgba(194,85,122,.20),transparent 60%),
+    radial-gradient(50% 70% at 10% 90%,rgba(122,92,196,.20),transparent 60%),
+    linear-gradient(160deg,#efeafb,#f7f5fd 55%,#f2eef9);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,3vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);background:rgba(194,85,122,.10);
+  border:1px solid rgba(194,85,122,.25);border-radius:999px;padding:.28rem .8rem;
+}
+h1{font-size:clamp(1.8rem,1.2rem + 2.6vw,3rem);line-height:1.25;margin:.8rem 0 .5rem;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);font-size:1.02rem;max-width:44ch;margin:.6rem 0 1.4rem}
+.cta-row{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.72rem 1.2rem;border-radius:12px;font-weight:650;cursor:pointer;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+  font-size:.96rem;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(36,29,61,.28)}
+.btn-primary:hover{background:var(--accent-2);text-decoration:none;box-shadow:0 10px 26px rgba(122,92,196,.40)}
+.btn-ghost{background:var(--paper-2);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--accent-2);text-decoration:none}
+.hero-visual{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);position:relative;border:1px solid var(--line);background:#fff}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:14px;bottom:14px;background:rgba(36,29,61,.86);color:#fff;
+  font-size:.8rem;padding:.42rem .75rem;border-radius:10px;letter-spacing:.04em;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.6rem}
+.stat{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem}
+.stat b{display:block;font-size:1.35rem;color:var(--accent-2);line-height:1.2}
+.stat span{font-size:.82rem;color:var(--muted)}
+
+/* Sections */
+section{padding:clamp(2.2rem,5vw,4rem) 0}
+.section-head{margin-bottom:1.6rem}
+.section-head h2{font-size:clamp(1.4rem,1.05rem + 1.3vw,2.05rem);margin:0 0 .4rem;line-height:1.3}
+.section-head p{color:var(--muted);margin:0;max-width:70ch}
+.kicker{font-size:.8rem;letter-spacing:.16em;color:var(--accent);font-weight:700;text-transform:uppercase}
+
+.alt{background:#fff;border-block:1px solid var(--line)}
+
+/* Cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.card{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(122,92,196,.45)}
+.card h3{margin:.1rem 0 .5rem;font-size:1.06rem;line-height:1.45}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.tag{
+  display:inline-block;font-size:.74rem;padding:.16rem .55rem;border-radius:999px;
+  background:rgba(122,92,196,.12);color:var(--accent-2);margin-right:.3rem;margin-bottom:.5rem;
+}
+
+/* 角色档案 */
+.profile{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.profile-card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.profile-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.profile-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.profile-body{padding:1rem 1.1rem 1.15rem}
+.profile-body h3{margin:.2rem 0 .35rem;font-size:1.05rem}
+.profile-body p{margin:0 0 .7rem;color:var(--muted);font-size:.9rem}
+.meta{display:flex;gap:.6rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-bottom:.6rem}
+.meta span{background:var(--paper);padding:.18rem .55rem;border-radius:8px;border:1px solid var(--line)}
+.actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.pill{
+  border:1px solid var(--line);background:var(--paper);border-radius:999px;
+  padding:.32rem .75rem;font-size:.84rem;color:var(--ink-2);cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.pill:hover{border-color:var(--accent-2);color:var(--ink)}
+.pill.liked{background:rgba(194,85,122,.14);border-color:var(--accent);color:var(--accent)}
+.pill.saved{background:rgba(201,162,74,.18);border-color:var(--gold);color:#8a6b1f}
+
+/* 筛选 */
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
+.filter-bar input[type="search"]{
+  flex:1 1 240px;padding:.6rem .9rem;border-radius:12px;border:1px solid var(--line);
+  background:var(--paper-2);color:var(--ink);font-size:.95rem;
+}
+.filter-bar input[type="search"]:focus{outline:2px solid rgba(122,92,196,.45);border-color:var(--accent-2)}
+.chip{
+  border:1px solid var(--line);background:var(--paper-2);border-radius:999px;
+  padding:.4rem .9rem;font-size:.88rem;cursor:pointer;color:var(--ink-2);
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--accent-2)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.empty{color:var(--muted);font-size:.9rem;padding:.8rem 0}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:1.6rem;margin:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:.42rem;top:.3rem;bottom:.3rem;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+.timeline li{position:relative;padding-bottom:1.15rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.32rem;top:.55rem;width:.6rem;height:.6rem;border-radius:50%;
+  background:var(--paper-2);border:2px solid var(--accent-2);
+}
+.timeline h3{margin:0 0 .2rem;font-size:1rem}
+.timeline p{margin:0;color:var(--muted);font-size:.9rem}
+
+/* FAQ */
+.faq details{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:14px;
+  padding:.9rem 1.05rem;margin-bottom:.75rem;transition:border-color .2s,box-shadow .2s;
+}
+.faq details[open]{border-color:rgba(122,92,196,.5);box-shadow:var(--shadow)}
+.faq summary{font-weight:650;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-weight:700;font-size:1.15rem}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:.7rem 0 0;color:var(--muted);font-size:.92rem}
+
+/* 投稿/评论 */
+.form-card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.field{margin-bottom:.9rem}
+.field label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:.3rem}
+.field input,.field textarea,.field select{
+  width:100%;padding:.65rem .85rem;border:1px solid var(--line);border-radius:12px;
+  background:var(--paper);color:var(--ink);font-family:inherit;font-size:.94rem;
+}
+.field textarea{min-height:108px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid rgba(122,92,196,.45);border-color:var(--accent-2)}
+.comment-list{list-style:none;padding:0;margin:1rem 0 0}
+.comment-list li{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;margin-bottom:.7rem}
+.comment-list b{font-size:.92rem}
+.comment-list small{color:var(--muted)}
+.comment-list p{margin:.35rem 0 0;font-size:.92rem;color:var(--muted)}
+
+/* Footer */
+.site-footer{background:var(--ink);color:#d9d4ea;padding:2.4rem 0 1.6rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+.site-footer a{color:#c9c1e6;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.4rem}
+.site-footer p{font-size:.88rem;color:#b6aed4}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;color:#9d95be;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:12px;font-size:.9rem;
+  box-shadow:0 12px 30px rgba(36,29,61,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(24,19,44,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:1rem;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--paper-2);border-radius:18px;width:min(560px,100%);padding:1.4rem 1.5rem;
+  box-shadow:0 24px 60px rgba(20,16,40,.4);max-height:88vh;overflow:auto;
+}
+.modal h3{margin:.2rem 0 .6rem}
+.modal p{color:var(--muted);font-size:.93rem}
+.modal-close{
+  float:right;border:none;background:var(--paper);border-radius:10px;width:2rem;height:2rem;
+  cursor:pointer;color:var(--ink);font-size:1.1rem;line-height:1;
+}
+.modal-close:hover{background:rgba(194,85,122,.15);color:var(--accent)}
+.back-top{
+  position:fixed;right:18px;bottom:24px;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper-2);color:var(--ink);font-size:1.05rem;
+  cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:80;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px);border-color:var(--accent-2);color:var(--accent-2)}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1}
+  .grid-3,.profile{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.4rem}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:var(--paper-2);border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem;
+    box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .9rem}
+  .header-inner{position:relative}
+  .grid-3,.grid-2,.profile,.stats{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .stats .stat{padding:.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="穿越到湮婦世界NPC 首页">
+      <span class="logo-mark" aria-hidden="true"></span>
+      穿越到湮婦世界NPC
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#identity" class="active">NPC身份</a>
+      <a href="#roster">角色档案</a>
+      <a href="#mechanics">生存机制</a>
+      <a href="#timeline">世界纪年</a>
+      <a href="#articles">穿越资讯</a>
+      <a href="#faq">常见问题</a>
+      <a href="#submit">投稿入口</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">穿越者档案站 · 2026年12月更新</span>
+        <h1>穿越到<em>湮婦世界NPC</em>：一份写给新手的身份指南</h1>
+        <p class="lead">当你从一场雾中醒来，发现自己成了湮婦世界里一个拥有固定台词的路人，你要做的不是逃，而是先弄清自己在叙事里的位置。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#identity">查看NPC身份规则 ↓</a>
+          <a class="btn btn-ghost" href="#roster">浏览角色档案</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>128</b><span>已登记湮婦世界NPC</span></div>
+          <div class="stat"><b>37</b><span>可触发支线任务链</span></div>
+          <div class="stat"><b>9</b><span>身份判定层级</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual" style="margin:0">
+        <img src="https://picsum.photos/seed/npcworld-hero/960/720" alt="湮婦世界NPC在雾色街巷中等待穿越者触发对话的夜景插画" loading="eager" width="960" height="720">
+        <figcaption class="hero-badge">NPC 定位：雾巷第七位守夜人</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="identity" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Identity Rules</span>
+        <h2>穿越到湮婦世界NPC，先看懂身份判定</h2>
+        <p>湮婦世界不欢迎没有编号的闯入者。系统会在你落地后的前七分钟内，根据衣着、口音、站位与第一句话，把穿越者归入不同类型的NPC格子。判定结果决定你能不能被其他角色主动看见。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">第一层 · 静态标签</span>
+          <h3>路人甲：世界对你说的话最多</h3>
+          <p>这类湮婦世界NPC只有一句循环台词，但对话触发率极高。随身携带旧报纸、木桶或炭篮能延迟系统重排你的站位，为你争取到去往主街的时间。</p>
+        </article>
+        <article class="card">
+          <span class="tag">第三层 · 半固定标签</span>
+          <h3>守夜人：掌握夜间通行信息</h3>
+          <p>守夜人是湮婦世界NPC里最被穿越者羡慕的身份。你能看见哪些门在雨后被人推开过，也能用一句“今晚风向不对”提醒其他角色，但必须守时，否则会被替换。</p>
+        </article>
+        <article class="card">
+          <span class="tag">第五层 · 叙事标签</span>
+          <h3>报信者：对话能改写世界进度</h3>
+          <p>成为报信者的穿越者会获得一条不可撤回的消息。消息交给谁、什么时候交，直接决定后续支线是否开启。这也是湮婦世界NPC身份中风险最高的一类。</p>
+        </article>
+        <article class="card">
+          <span class="tag">第二层 · 变动标签</span>
+          <h3>摊贩：靠具体物件获得关注</h3>
+          <p>摊贩类湮婦世界NPC以货物为语言。摊位上的热汤、灯油、旧铜扣会成为其他角色的记忆锚点。记得每天更换陈列顺序，固定陈列会被系统判定为布景。</p>
+        </article>
+        <article class="card">
+          <span class="tag">第四层 · 关联标签</span>
+          <h3>佣人：掌握宅邸内部动线</h3>
+          <p>在宅邸中执行任务的湮婦世界NPC，能进入大部分外人无法到达的房间。你听到的消息比任何人都多，但每句话都要留余地，泄露一次就会被锁进无菜单间。</p>
+        </article>
+        <article class="card">
+          <span class="tag">第九层 · 特殊标签</span>
+          <h3>回声：不由自己决定的行走者</h3>
+          <p>极少数穿越者会被归为回声类湮婦世界NPC，只在特定天气与钟点上出现。你的出现本身就是提示，因此不需要台词，但也不能停留超过一盏灯的工夫。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="roster">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Roster</span>
+        <h2>湮婦世界NPC角色档案：可互动条目</h2>
+        <p>以下档案来自穿越者驻留记录。你可以按身份标签筛选，也可以直接搜索名字。点击点赞与收藏会改变条目状态，记录不会丢失。</p>
+      </div>
+
+      <div class="filter-bar">
+        <label class="sr-only" for="npcSearch">搜索湮婦世界NPC角色</label>
+        <input id="npcSearch" type="search" placeholder="搜索角色名或身份，例如：守夜人" autocomplete="off">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="守夜">守夜</button>
+        <button class="chip" data-filter="摊贩">摊贩</button>
+        <button class="chip" data-filter="报信">报信</button>
+        <button class="chip" data-filter="回声">回声</button>
+      </div>
+
+      <div class="profile" id="rosterGrid">
+
+        <article class="profile-card" data-tags="守夜" data-name="闻渡">
+          <img src="https://picsum.photos/seed/npc-wendu/640/400" alt="守夜人闻渡站在湮婦世界雾巷口提着油灯" loading="lazy" width="640" height="400">
+          <div class="profile-body">
+            <h3>闻渡 · 雾巷守夜人</h3>
+            <div class="meta"><span>守夜</span><span>夜间可见</span></div>
+            <p>手持一盏不灭油灯，只在子时后出现。与闻渡对话的穿越者可以获得雾巷三处门的开启顺序提示。口头禅是“你来得比灯早”。</p>
+            <div class="actions">
+              <button class="pill like-btn" type="button">♥ 赞同 <span class="num">126</span></button>
+              <button class="pill save-btn" type="button">☆ 收藏</button>
+              <button class="pill info-btn" type="button" data-name="闻渡" data-role="雾巷守夜人" data-note="在无月之夜能额外看到一条通往旧钟楼的路线，推荐新手优先寻找。">详情</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="profile-card" data-tags="摊贩" data-name="鱼三娘">
+          <img src="https://picsum.photos/seed/npc-yusanniang/640/400" alt="摊贩鱼三娘在湮婦世界早市中摆出热汤摊" loading="lazy" width="640" height="400">
+          <div class="profile-body">
+            <h3>鱼三娘 · 早市热汤摊</h3>
+            <div class="meta"><span>摊贩</span><span>清晨活跃</span></div>
+            <p>汤碗会随顾客情绪变色。接过汤的穿越者会收到当日市集的暗号。记住不要问碗底的字，那是下一段支线的入口。</p>
+            <div class="actions">
+              <button class="pill like-btn" type="button">♥ 赞同 <span class="num">94</span></button>
+              <button class="pill save-btn" type="button">☆ 收藏</button>
+              <button class="pill info-btn" type="button" data-name="鱼三娘" data-role="早市摊贩" data-note="每日辰时前完成一次服务，可解锁市集东侧的通道。">详情</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="profile-card" data-tags="报信" data-name="佟时">
+          <img src="https://picsum.photos/seed/npc-tongshi/640/400" alt="报信者佟时在湮婦世界雨夜手持封口信笺" loading="lazy" width="640" height="400">
+          <div class="profile-body">
+            <h3>佟时 · 封口信报信者</h3>
+            <div class="meta"><span>报信</span><span>雨夜出现</span></div>
+            <p>他手里永远握着一封不能拆的信。穿越者若在雨夜替他挡一次风，信中的消息会透出半句。那半句决定后续两个支线的走向。</p>
+            <div class="actions">
+              <button class="pill like-btn" type="button">♥ 赞同 <span class="num">171</span></button>
+              <button class="pill save-btn" type="button">☆ 收藏</button>
+              <button class="pill info-btn" type="button" data-name="佟时" data-role="封口信报信者" data-note="雨天首次对话必须选择沉默，否则消息会被系统退回。">详情</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="profile-card" data-tags="回声" data-name="无名钟">
+          <img src="https://picsum.photos/seed/npc-echo/640/400" alt="回声类湮婦世界NPC在旧钟楼阴影中若隐若现" loading="lazy" width="640" height="400">
+          <div class="profile-body">
+            <h3>无名钟 · 钟楼回声</h3>
+            <div class="meta"><span>回声</span><span>钟声后出现</span></div>
+            <p>只在整点钟声余韵中出现的湮婦世界NPC，走过的人都会短暂忘记自己要去哪里。留下一个具体物件，它会把路线还给你。</p>
+            <div class="actions">
+              <button class="pill like-btn" type="button">♥ 赞同 <span class="num">58</span></button>
+              <button class="pill save-btn" type="button">☆ 收藏</button>
+              <button class="pill info-btn" type="button" data-name="无名钟" data-role="钟楼回声" data-note="停留超过一盏灯的时间，会被系统判定为布景重排。">详情</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="profile-card" data-tags="守夜" data-name="黎绣">
+          <img src="https://picsum.photos/seed/npc-lixiu/640/400" alt="守夜人黎绣在湮婦世界老宅门廊下登记来客" loading="lazy" width="640" height="400">
+          <div class="profile-body">
+            <h3>黎绣 · 老宅门廊登记</h3>
+            <div class="meta"><span>守夜</span><span>戌时到寅时</span></div>
+            <p>她把每个来客的名字写进一本厚册子。名字写在左页的人第二天不会被人记起，写在右页的人则会收到一张旧宅地图。</p>
+            <div class="actions">
+              <button class="pill like-btn" type="button">♥ 赞同 <span class="num">143</span></button>
+              <button class="pill save-btn" type="button">☆ 收藏</button>
+              <button class="pill info-btn" type="button" data-name="黎绣" data-role="老宅门廊登记" data-note="主动说出自己的真实编号，会被登记到右页。">详情</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="profile-card" data-tags="摊贩 报信" data-name="方樽">
+          <img src="https://picsum.photos/seed/npc-fangzun/640/400" alt="方樽在湮婦世界码头边摆出旧货摊并递出字条" loading="lazy" width="640" height="400">
+          <div class="profile-body">
+            <h3>方樽 · 码头旧货双身份</h3>
+            <div class="meta"><span>摊贩</span><span>报信</span></div>
+            <p>白天卖旧铜器，夜里替人传信。他是少数可同时承担两种身份的湮婦世界NPC，也因此常被系统卡在身份切换的缝隙里。</p>
+            <div class="actions">
+              <button class="pill like-btn" type="button">♥ 赞同 <span class="num">109</span></button>
+              <button class="pill save-btn" type="button">☆ 收藏</button>
+              <button class="pill info-btn" type="button" data-name="方樽" data-role="码头旧货摊主兼报信者" data-note="与他交易时选铜器而不是书信，可避免身份冲突。">详情</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty" id="emptyHint" hidden>没有找到匹配的湮婦世界NPC条目，试试搜索“守夜”或“报信”。</p>
+    </div>
+  </section>
+
+  <section id="mechanics" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Mechanics</span>
+        <h2>作为湮婦世界NPC活下去的六条机制</h2>
+        <p>身份只是入场券，真正决定你能不能留在世界里的，是这些日常机制。它们不写在任何公告上，却会在你越界的瞬间生效。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>一、台词时长机制</h3>
+          <p>每个湮婦世界NPC都有一条基础台词长度。说得太短会被判定为无效对话，说得太长则触发布景重排。最稳妥的方式是在原台词后加一句与天气或时间有关的句子。</p>
+        </article>
+        <article class="card">
+          <h3>二、站位锚定机制</h3>
+          <p>你反复站立的位置会被世界记住。若三天内不回到锚点，系统会把你登记为游荡体，其他角色将无法主动与你对话。随身带一件旧物有助于恢复锚定。</p>
+        </article>
+        <article class="card">
+          <h3>三、好感度与信任值</h3>
+          <p>好感度决定角色愿不愿意多说一句，信任值决定他敢不敢把关键信息交给你。穿越者常见错误是先刷好感，结果在真正需要情报时被系统拦下。</p>
+        </article>
+        <article class="card">
+          <h3>四、任务链触发的三个前提</h3>
+          <p>同一条街、正确钟点、手上带着对应物件。三者缺一，湮婦世界NPC的支线只会给你礼貌的搪塞。很多穿越者以为是运气问题，其实是钟点错了。</p>
+        </article>
+        <article class="card">
+          <h3>五、天气与可见度</h3>
+          <p>雨夜会放大报信类NPC的出现率，雾天则让摊贩的货物更受欢迎。选择天气出门是湮婦世界NPC攻略里被低估的一环，顺着天气走，比逆着天气强求更省力。</p>
+        </article>
+        <article class="card">
+          <h3>六、被记住与被打断</h3>
+          <p>当其他角色开始主动向你点头，你就从路人甲升级为半固定身份。此时任何一次擅自离岗都可能打断升级。保持一周的稳定出现，比任何技巧都可靠。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Chronicle</span>
+        <h2>湮婦世界纪年：与NPC身份相关的关键节点</h2>
+        <p>世界的时间线不以年份计量，而以几次大规模的叙事重排为界。以下节点与穿越者的身份判定直接相关。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <h3>初雾纪 · 第一次重排</h3>
+          <p>全城NPC在同一个清晨被重新编号，旧背街的路人甲被大量替换。幸存者靠手里留着的物件证明自己不是布景，这也是“随身带旧物”规矩的由来。</p>
+        </li>
+        <li>
+          <h3>钟鸣纪 · 回声身份出现</h3>
+          <p>旧钟楼开始报时后，第一批回声类湮婦世界NPC出现。他们只存在于钟声余韵中，无法与常人对话，却能改动一整条街的行走顺序。</p>
+        </li>
+        <li>
+          <h3>封口纪 · 报信者条例</h3>
+          <p>所有报信类身份被要求封口，信笺不得拆读。穿越者若强行拆信，会被锁进无菜单间，直到把信原样交到下一个人手里。</p>
+        </li>
+        <li>
+          <h3>汤市纪 · 摊贩重新开放</h3>
+          <p>早市热汤摊恢复营业，摊贩身份重新获得对话许可。热汤成为少数能跨身份传递信息的物件，市集也成为新穿越者最容易落脚的地方。</p>
+        </li>
+        <li>
+          <h3>今雾纪 · 穿越者登记期</h3>
+          <p>本纪开放了穿越者自报编号的通道。主动登记身份的人，会更快被世界认领；沉默者仍能留下，但只能停留在最外层的路人甲格子里。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="articles" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Journal</span>
+        <h2>穿越资讯与实用点评</h2>
+        <p>由驻留穿越者整理的条目，覆盖身份选择、路线规划与常见误区。内容保持更新，欢迎补充你自己的见闻。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">身份选择</span>
+          <h3>新手第一周：别急着升级身份</h3>
+          <p>很多穿越者落地第一天就想冲守夜人，结果因为守时失败被降格。第一周的正确做法是固定一个锚点，把基础台词说满七天，再考虑申请身份变更。</p>
+        </article>
+        <article class="card">
+          <span class="tag">路线规划</span>
+          <h3>从汤市到雾巷的三段路</h3>
+          <p>早市热汤摊是起点，取汤后沿东侧石阶上行可到老宅门廊，再往北就是雾巷。这条路线耗时约两刻钟，途中不会触发布景重排，适合新手练习。</p>
+        </article>
+        <article class="card">
+          <span class="tag">误区点评</span>
+          <h3>“说得多”并不等于被听见</h3>
+          <p>穿越者常以为多说几句能让NPC记住自己，实际相反。湮婦世界NPC的对话是被计数的，超出基础长度的话会被系统回收，反而让角色忘记你刚说过什么。</p>
+        </article>
+        <article class="card">
+          <span class="tag">天气情报</span>
+          <h3>雨夜报信者的出现规律</h3>
+          <p>雨夜报信类角色出现率提高约三成，但他们的对话窗口更短。建议提前在街口等，不要追着人跑。追跑会立即关闭对话，这一条几乎没人提前告诉你。</p>
+        </article>
+        <article class="card">
+          <span class="tag">物件清单</span>
+          <h3>值得随身携带的五样旧物</h3>
+          <p>旧铜扣、半张车票、褪色布条、灯芯与手抄名单。这五样东西在需要锚定或交换信息时最好用，而且不会引起系统对外来物品的额外注意。</p>
+        </article>
+        <article class="card">
+          <span class="tag">社区反馈</span>
+          <h3>被登记到左页之后怎么办</h3>
+          <p>名字被写在左页不代表出局。多数穿越者在第二天清晨重新自报编号就能回到右页，前提是不要在那一天离开展示区，也不要接受陌生角色的邀约。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于湮婦世界NPC的常见问题</h2>
+        <p>点击问题展开答案。以下回答只针对穿越者的日常操作，不涉及世界内部规则的解释。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>穿越到湮婦世界NPC后，第一件事应该做什么？</summary>
+          <p>确认自己站在哪里、周围有哪些固定角色、手里有没有旧物。先完成一次基础台词，再沿街走一圈记住至少三个门牌。第一天的目标不是升级身份，而是让自己的站位被世界记录。</p>
+        </details>
+        <details>
+          <summary>怎么判断自己被归入哪一层身份？</summary>
+          <p>看其他角色对你的反应：无人理会多为路人甲，有人递物多为摊贩，有人来托付消息则可能是报信者。若你在整点后短暂出现又被吞没，则为回声类身份。</p>
+        </details>
+        <details>
+          <summary>守夜人身份最难的部分是什么？</summary>
+          <p>守时。守夜类湮婦世界NPC允许迟到一次，第二次就会被替换。建议提前两刻钟到锚点，并在钟声前完成第一次对话，这样系统更容易确认你在岗。</p>
+        </details>
+        <details>
+          <summary>好感度刷到很高，为什么还是拿不到情报？</summary>
+          <p>因为决定情报的是信任值。信任值靠完成具体的小事累积，比如替摊贩看一炷香的摊、帮报信者挡一次风。光是反复对话只会提升好感，不会提升信任。</p>
+        </details>
+        <details>
+          <summary>在湮婦世界NPC世界里可以主动离开吗？</summary>
+          <p>可以，但需要先把身份交回给下一个接替者。若在未交接的情况下离场，系统会把你登记为悬空身份，短期内无法再次进入同一区域。</p>
+        </details>
+        <details>
+          <summary>如果台词说错了会被立刻清除吗？</summary>
+          <p>不会立刻清除。第一次错误会被记一次警告，此时用一句与天气或时间相关的话补救即可。连续三次错误才会触发重排，而重排通常只是换位置，不是消失。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="submit" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Contribute</span>
+        <h2>投稿入口与穿越者留言</h2>
+        <p>把你遇到的湮婦世界NPC条目、路线或误区写下来。提交后会显示在下方留言区，你的见闻会帮助其他穿越者少走一段弯路。</p>
+      </div>
+      <div class="grid-2" style="align-items:start">
+        <form class="form-card" id="submitForm" novalidate>
+          <div class="field">
+            <label for="nickname">穿越者代号</label>
+            <input id="nickname" name="nickname" type="text" placeholder="例如：雾巷第七号" required>
+          </div>
+          <div class="field">
+            <label for="roleType">目击身份类型</label>
+            <select id="roleType" name="roleType">
+              <option>路人甲</option>
+              <option>摊贩</option>
+              <option>守夜人</option>
+              <option>报信者</option>
+              <option>回声</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="story">见闻描述</label>
+            <textarea id="story" name="story" placeholder="描述你在湮婦世界NPC世界中遇到的角色、钟点与对话触发情况……" required></textarea>
+          </div>
+          <div class="cta-row">
+            <button class="btn btn-primary" type="submit">提交见闻</button>
+            <button class="btn btn-ghost" type="button" id="copyLink">复制本页链接</button>
+            <button class="btn btn-ghost" type="button" id="shareBtn">分享提示</button>
+          </div>
+        </form>
+        <div>
+          <h3 style="margin-top:0">最新留言</h3>
+          <ul class="comment-list" id="commentList">
+            <li>
+              <b>雾巷第七号</b> <small>· 2026年11月28日</small>
+              <p>卯时去早市找鱼三娘，汤碗颜色发青，她第二天把我名字写到了右页。记得别问碗底。</p>
+            </li>
+            <li>
+              <b>旧钟楼看门人</b> <small>· 2026年11月21日</small>
+              <p>雨夜在码头等到佟时，沉默着帮他挡了一次风，信里透出半句提示，后面两条支线都开了。</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>穿越到湮婦世界NPC</h3>
+        <p>一个记录湮婦世界NPC身份、任务链与穿越见闻的档案站。内容由驻留穿越者整理，帮助新来的人在雾散之前找到自己的格子。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#identity">NPC身份规则</a></li>
+          <li><a href="#roster">角色档案库</a></li>
+          <li><a href="#mechanics">生存机制</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词索引</h3>
+        <ul>
+          <li><a href="#identity">湮婦世界NPC身份</a></li>
+          <li><a href="#roster">湮婦世界NPC攻略</a></li>
+          <li><a href="#timeline">湮婦世界纪年</a></li>
+          <li><a href="#submit">穿越者投稿</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 穿越到湮婦世界NPC · 资料更新于 2026年12月3日</span>
+      <span>联系：contact@shijie-npc.example</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    <h3 id="modalTitle">角色详情</h3>
+    <p id="modalBody"></p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"穿越到湮婦世界NPC",
+  "url":"https://shijie-npc.example/",
+  "description":"穿越到湮婦世界NPC的完整设定站：解析NPC身份规则、任务链、好感度与对话机制，收录角色档案、玩家攻略与常见问题。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"穿越到湮婦世界NPC档案站",
+    "logo":"https://shijie-npc.example/logo.png"
+  },
+  "mainEntity":{
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"穿越到湮婦世界NPC后，第一件事应该做什么？","acceptedAnswer":{"@type":"Answer","text":"确认站位、观察固定角色、完成一次基础台词并记住至少三个门牌。"}},
+      {"@type":"Question","name":"怎么判断自己被归入哪一层身份？","acceptedAnswer":{"@type":"Answer","text":"看其他角色对你的反应，无人理会多为路人甲，有人递物多为摊贩，被托付消息则可能是报信者。"}}
+    ]
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var timer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function updateActive(){
+    var pos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(sec){ if(sec.offsetTop <= pos) current = sec; });
+    navLinks.forEach(function(a){
+      var on = current && a.getAttribute('href') === '#' + current.id;
+      a.classList.toggle('active', !!on);
+    });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  /* 搜索与标签筛选 */
+  var search = document.getElementById('npcSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#rosterGrid .profile-card'));
+  var emptyHint = document.getElementById('emptyHint');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var name = (card.dataset.name || '').toLowerCase();
+      var tags = card.dataset.tags || '';
+      var text = card.textContent.toLowerCase();
+      var matchKw = !kw || name.indexOf(kw) > -1 || text.indexOf(kw) > -1;
+      var matchTag = activeFilter === 'all' || tags.indexOf(activeFilter) > -1;
+      var ok = matchKw && matchTag;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyHint.hidden = shown !== 0;
+  }
+  search.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  /* 点赞 / 收藏 */
+  document.addEventListener('click', function(e){
+    var like = e.target.closest('.like-btn');
+    if(like){
+      var num = like.querySelector('.num');
+      var n = parseInt(num.textContent, 10);
+      if(like.classList.contains('liked')){
+        like.classList.remove('liked');
+        num.textContent = n - 1;
+      } else {
+        like.classList.add('liked');
+        num.textContent = n + 1;
+        showToast('已为这条湮婦世界NPC档案点赞');
+      }
+      return;
+    }
+    var save = e.target.closest('.save-btn');
+    if(save){
+      if(save.classList.contains('saved')){
+        save.classList.remove('saved');
+        save.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      } else {
+        save.classList.add('saved');
+        save.textContent = '★ 已收藏';
+        showToast('已收藏该湮婦世界NPC条目');
+      }
+    }
+  });
+
+  /* 作者/角色信息弹窗 */
+  var overlay = document.getElementById('modalOverlay');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  function openModal(name, role, note){
+    modalTitle.textContent = name + ' · ' + role;
+    modalBody.textContent = note;
+    overlay.classList.add('open');
+  }
+  function closeModal(){ overlay.classList.remove('open'); }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.info-btn');
+    if(btn){
+      openModal(btn.dataset.name, btn.dataset.role, btn.dataset.note);
+    }
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  overlay.addEventListener('click', function(e){ if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* 投稿表单 */
+  var form = document.getElementById('submitForm');
+  var commentList = document.getElementById('commentList');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nickname = document.getElementById('nickname').value.trim();
+    var roleType = document.getElementById('roleType').value;
+    var story = document.getElementById('story').value.trim();
+    if(!nickname || !story){
+      showToast('请填写代号与见闻描述');
+      return;
+    }
+    var li = document.createElement('li');
+    var b = document.createElement('b');
+    b.textContent = nickname + '（' + roleType + '）';
+    var small = document.createElement('small');
+    small.textContent = ' · 2026年12月3日';
+    var p = document.createElement('p');
+    p.textContent = story;
+    li.appendChild(b); li.appendChild(small); li.appendChild(p);
+    commentList.insertBefore(li, commentList.firstChild);
+    form.reset();
+    showToast('见闻已提交，感谢记录');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前环境不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.share){
+      navigator.share({ title:'穿越到湮婦世界NPC', text:'一份写给穿越者的湮婦世界NPC身份指南', url:url })
+        .catch(function(){});
+    } else {
+      showToast('复制本页地址即可分享给其他穿越者：' + url);
+    }
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>
